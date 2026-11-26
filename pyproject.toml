@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel", "pybind11>=2.12.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prismkv"
+version = "0.4.0"
+description = "Bit-Exact Tiered KV Cache & Session-Aware Prefetch Engine for vLLM V1 (GPU HBM <-> Pinned DRAM <-> Linux io_uring NVMe)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [
+    { name = "PrismKV Contributors" }
+]
+keywords = ["llm", "inference", "vllm", "kv-cache", "triton", "io-uring", "cuda", "rocm"]
+dependencies = [
+    "numpy>=1.24.0",
+    "prometheus-client>=0.19.0",
+    "httpx>=0.26.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+prismkv = "prismkv.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["prismkv*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

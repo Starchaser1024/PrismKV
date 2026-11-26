@@ -1,0 +1,28 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C++ / CUDA / PyBind11 build artifacts
+build/
+dist/
+*.egg-info/
+*.so
+*.o
+*.d
+.ninja_*
+compile_commands.json
+
+# Virtual environments & caches
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Runtime & benchmark scratch
+*.bin
+*.nvme
+*.log
+.env
+outputs/
