@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install CPU PyTorch and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install pybind11 setuptools wheel numpy prometheus-client httpx fastapi uvicorn pytest pytest-asyncio ruff
+          pip install --no-build-isolation -e .
+
+      - name: Lint with Ruff
+        run: ruff check .
+
+      - name: Run C++17 PinnedSlabPool, CRC32C, io_uring & Proxy unit tests
+        run: pytest -v tests/test_native_storage.py tests/test_proxy.py

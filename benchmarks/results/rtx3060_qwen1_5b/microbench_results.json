@@ -1,0 +1,22 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 3060",
+  "vram_gib": 11.63,
+  "batch_blocks": 256,
+  "raw_batch_mib": 16.0,
+  "compressed_batch_mib": 11.419,
+  "lossless_compression_ratio": 1.4012,
+  "pcie_bandwidth_reduction_pct": 28.63,
+  "max_uint16_xor": 0,
+  "paged_encode_ms": 0.2939,
+  "paged_encode_gbps": 57.08,
+  "paged_decode_ms": 0.1335,
+  "paged_decode_gbps": 125.69,
+  "raw_pcie_h2d_ms": 1.6436,
+  "raw_pcie_h2d_gbps": 10.21,
+  "prismkv_h2d_plus_unpack_ms": 1.3435,
+  "effective_h2d_speedup_vs_raw": 1.2234,
+  "nvme_backend": "io_uring",
+  "nvme_spill_write_mib_s": 1042.98,
+  "nvme_promote_read_crc_mib_s": 2096.98,
+  "nvme_crc_errors": 0
+}
